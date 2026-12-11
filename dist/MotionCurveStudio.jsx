@@ -100,6 +100,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=MCSCore;
         p.setTemporalAutoBezierAtKey(s.key,false);p.setTemporalContinuousAtKey(s.key,false);
         p.setTemporalEaseAtKey(s.key,hostEase(s.inEase),hostEase(s.outEase));
         if(restore){p.setTemporalContinuousAtKey(s.key,s.continuous);p.setTemporalAutoBezierAtKey(s.key,s.auto);}
+        // Setting ease can promote interpolation in AE; restore intended side types last.
+        p.setInterpolationTypeAtKey(s.key,s.inType,s.outType);
     }
     function apply(comp,c,properties){
         var plan=inspect(comp,c,properties);if(!plan.pairs)throw Error('No eligible pairs.\n'+plan.skipped.slice(0,8).join('\n'));
@@ -136,13 +138,13 @@ if(typeof module!=='undefined'&&module.exports)module.exports=MCSCore;
         }catch(e){if(comp)try{comp.remove();}catch(ignored){}if(folder)try{folder.remove();}catch(ignoredFolder){}throw e;}finally{app.endUndoGroup();}
     }
     function makeUI(context,api){
-        var win=(typeof Panel!=='undefined'&&context instanceof Panel)?context:new Window('palette','Motion Curve Studio',undefined,{resizeable:true});
+        var win=((typeof Panel!=='undefined'&&context instanceof Panel)||(typeof Window!=='undefined'&&context instanceof Window))?context:new Window('palette','Motion Curve Studio',undefined,{resizeable:true});
         win.orientation='column';win.alignChildren=['fill','top'];win.margins=16;win.spacing=10;win.minimumSize=[370,780];
         var title=win.add('statictext',undefined,'MOTION CURVE STUDIO  /  1.0.0');
         win.add('statictext',undefined,'Native temporal curves. Deliberate motion.');
         var presetRow=win.add('group');presetRow.add('statictext',undefined,'Library');var library=presetRow.add('dropdownlist',undefined,[]);library.preferredSize.width=245;
         var warning='',custom=[];try{if(app.settings.haveSetting('Anas.MotionCurveStudio','library'))custom=MCSCore.decode(app.settings.getSetting('Anas.MotionCurveStudio','library'));}catch(e){warning='Saved library could not be read; built-in presets remain available.';}
-        var chart=win.add('panel');chart.preferredSize=[340,210];chart.minimumSize.height=180;
+        var chart=win.add('button',undefined,'');chart.helpTip='Curve preview — edit coordinate fields below.';chart.preferredSize=[340,210];chart.minimumSize.height=180;
         var c=[0.42,0,0.58,1],fields=[];
         function pen(g,color,width){return g.newPen(g.PenType.SOLID_COLOR,color,width);}
         chart.onDraw=function(){
@@ -164,7 +166,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=MCSCore;
         var demoButton=win.add('button',undefined,'Create independent demo');
         var saveRow=win.add('group');var nameBox=saveRow.add('edittext',undefined,'My curve');nameBox.characters=17;var saveButton=saveRow.add('button',undefined,'Save preset');var deleteButton=saveRow.add('button',undefined,'Delete');
         var report=win.add('edittext',undefined,warning||'Select adjacent keyframes in an active composition. Inspect before applying.',{multiline:true,readonly:true,scrolling:true});report.preferredSize.height=110;
-        function refresh(){chart.notify('onDraw');codeBox.text=MCSCore.code(c);spatial.text=MCSCore.spatialSafe(c)?'Numeric keys + straight spatial paths.':'Overshoot mode: numeric / separated dimensions only.';}
+        function refresh(){if(chart.size&&chart.size.width>0&&chart.size.height>0){chart.hide();chart.show();}codeBox.text=MCSCore.code(c);spatial.text=MCSCore.spatialSafe(c)?'Numeric keys + straight spatial paths.':'Overshoot mode: numeric / separated dimensions only.';}
         function read(){var values=[];for(var i=0;i<4;i++)values.push(fields[i].text);c=MCSCore.validate(values);refresh();return c;}
         function set(value){c=MCSCore.validate(value);for(var i=0;i<4;i++)fields[i].text=String(c[i]);refresh();}
         function populate(){library.removeAll();for(var i=0;i<MCSCore.presets.length;i++)library.add('item',MCSCore.presets[i].name);for(var j=0;j<custom.length;j++)library.add('item','★ '+custom[j].name);library.selection=0;}

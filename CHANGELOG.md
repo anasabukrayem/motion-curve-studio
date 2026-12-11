@@ -8,4 +8,7 @@
 - Guarded numeric/spatial support and an independent native-keyframe example.
 - Standalone JSX, English/Arabic documentation, MIT license and reproducible tests.
 - Corrected inherited 3D-layer defaults in 2D fixtures/demo and literal-dollar build substitution.
-- Author-reported HostQA PASS; remaining native UI/render acceptance explicitly documented.
+- Fixed ScriptUI curve redraw using a custom-drawn control and native invalidation.
+- Restore interpolation types after temporal ease writes, preserving opposite-side interpolation and rollback.
+- Corrected native selection and tangent-dimension test fixtures.
+- Direct AE 27.0.1x10 passes: HostQA 6,269; PanelQA 22; save/reopen/render 38; native Undo 35.

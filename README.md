@@ -78,9 +78,9 @@ Color, Shape, Text, Marker and nonnumeric properties are outside the adapter. Or
 
 Five Node tests pass, covering inverse time solving, velocity, endpoints/overshoot, native handle geometry, strict curve/library interchange and reproducible builds. The browser was directly checked in Chrome at desktop and 390 px widths.
 
-The author ran **HostQA.jsx inside After Effects and reported PASS** on 11 December 2026 after the initial layer-dimension fixture correction. The first run directly identified AE **27.0.1x10**. The corrected pass was author-reported; the final assertion count was not independently captured. HostQA exercises eight presets, four frame rates, scalar/vector values, straight spatial motion, skip guards, multiple intervals and injected-failure rollback.
+Direct tests in **After Effects 27.0.1x10** passed **6,269 HostQA assertions**, **22 PanelQA assertions**, **38 isolated save/reopen/render assertions**, and **35 native Undo assertions**. Balanced and Overshoot curve rendering was visually inspected. Testing found and corrected native graph redraw and interpolation restoration issues before this publication update.
 
-**PanelQA.jsx is included but its completed result has not yet been observed.** Docking, real-user selection workflows, manual Undo, AEP save/reload and rendered output for this new project are separate acceptance items. No validation is inherited from Motion Timing Lab. See [VALIDATION.md](VALIDATION.md) for exact evidence and limits.
+Actual workspace docking by dragging and other AE versions remain unverified. The render completed successfully; its playback has not been visually reviewed. See [VALIDATION.md](VALIDATION.md) for evidence, procedures and limits.
 
 ## Develop
 

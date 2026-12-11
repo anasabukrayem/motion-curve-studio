@@ -2,7 +2,7 @@
 
 Download the raw `dist/MotionCurveStudio.jsx`, not GitHub's HTML page. Choose **File → Scripts → Run Script File…**. The floating palette has an approximately 370 × 780 minimum layout; give it enough vertical space.
 
-For a dockable panel, use **File → Scripts → Install ScriptUI Panel…**, restart AE if prompted, then open **Window → MotionCurveStudio.jsx**. The tool does not install itself or change permissions. Docking of this new tool has not yet been directly verified.
+For a dockable panel, use **File → Scripts → Install ScriptUI Panel…**, restart AE if prompted, then open **Window → MotionCurveStudio.jsx**. The tool does not install itself or change permissions. The embedded Panel constructor passed native tests; dragging it into a workspace dock has not been directly verified.
 
 ## Workflow
 
@@ -32,7 +32,7 @@ AE uses `app.settings` under `Anas.MotionCurveStudio`. Browser presets use origi
 - **Neighboring motion changes:** Undo; automatic temporal linking was disabled on a shared key.
 - **Apply error:** batch restoration is attempted. If incomplete rollback is reported, Undo immediately and report the exact error.
 - **Preset save fails:** check range/name/item count and host preference storage limits.
-- **Clipped UI:** allow at least the documented minimum space. Real docking/resize acceptance remains pending.
+- **Clipped UI:** allow at least the documented minimum space. Native resize tests passed at 390/600 px widths; actual workspace docking remains unverified.
 - **Text/numerals differ in demo:** the host's default font/text settings are used.
 
 The runtime needs no file-write/network permission. Diagnostics may write optional local reports only when existing AE settings already permit it; do not weaken settings to obtain a report.

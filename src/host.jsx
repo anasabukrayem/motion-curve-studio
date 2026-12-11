@@ -51,6 +51,8 @@
         p.setTemporalAutoBezierAtKey(s.key,false);p.setTemporalContinuousAtKey(s.key,false);
         p.setTemporalEaseAtKey(s.key,hostEase(s.inEase),hostEase(s.outEase));
         if(restore){p.setTemporalContinuousAtKey(s.key,s.continuous);p.setTemporalAutoBezierAtKey(s.key,s.auto);}
+        // Setting ease can promote interpolation in AE; restore intended side types last.
+        p.setInterpolationTypeAtKey(s.key,s.inType,s.outType);
     }
     function apply(comp,c,properties){
         var plan=inspect(comp,c,properties);if(!plan.pairs)throw Error('No eligible pairs.\n'+plan.skipped.slice(0,8).join('\n'));

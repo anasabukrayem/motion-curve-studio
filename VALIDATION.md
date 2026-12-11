@@ -6,10 +6,12 @@
 | :--- | :--- | :--- |
 | Pure math, interchange and generated builds | PASS: five Node tests | Direct command output |
 | Browser workbench | PASS within the scope below | Direct Chrome UI/DOM observation |
-| First native fixture run | Failed at setup: 2D tangent array passed to a 3D layer | Direct AE alert: 27.0.1x10 |
-| Corrected HostQA | PASS reported by author | Author confirmed running HostQA and seeing PASS; final alert/count not independently captured |
-| PanelQA | Not yet verified | Included diagnostic; native controls did not launch it reliably |
-| Docking, manual Undo, AEP persistence, render | Not yet verified for this project | No evidence inherited from Motion Timing Lab |
+| Native HostQA | PASS: 6,269 assertions | Direct AE result alert, 27.0.1x10 |
+| Native PanelQA | PASS: 22 assertions | Direct AE result alert |
+| AEP persistence and render | PASS: 38 assertions | Isolated save/reopen, sampled native values, completed nonempty render |
+| Manual Undo | PASS: 35 assertions | Apply, native Edit → Undo, sampled restored values/ease |
+| Native curve drawing | PASS | Direct visual inspection of Balanced and Overshoot |
+| Docking by dragging into the workspace | Not directly verified | Embedded Panel constructor tested; actual docking interaction remains untested |
 
 ## Node
 
@@ -35,23 +37,25 @@ A console error came from Grammarly's extension stylesheet, not app code. Pointe
 
 `HostQA.jsx` evaluates the built adapter with a test-only API hook, creates/removes only its own temporary composition/folder, and does not save the existing project. Diagnostic creation/removal may leave a dirty project flag.
 
-The first directly observed run failed before assertions because AE inherited a 3D-layer state. The demo helper and 2D fixtures were corrected with explicit `threeDLayer=false`. The author subsequently confirmed **PASS** for HostQA. No assertion count is claimed without independent capture.
+Direct tests completed on **After Effects 27.0.1x10**, 11 December 2026. HostQA passed **6,269 assertions** after fixture selection/dimension corrections and a native interpolation restoration fix. AE can promote interpolation types when temporal ease is set; the adapter now restores the intended interpolation types last, including during rollback.
 
 The diagnostic exercises eight presets at 24/25/30/60 fps on ascending, descending and stationary scalar values, 2D/3D Scale and guarded straight spatial Position. It samples actual `valueAtTime` at 17 points per interval with 0.08 property-unit tolerance, checks interpolation/times/key count, rejects expressions/Hold/unselected gaps/curved paths/locked layers, handles shared middle keys, and tests rollback after an injected native setter failure.
 
-The later `makeUI` test hook exposes the existing constructor for PanelQA without changing the native easing algorithm. The panel minimum size was set explicitly. The reported integration pass does not claim GUI acceptance.
+## Native interface
 
-## Native UI diagnostic and open acceptance
+PanelQA passed **22 assertions**, exercising actual handlers for field editing, valid/invalid curve codes, preference persistence and deletion, the 11-layer independent demo, resizing at 390/600 px, and reuse of an embedded Panel container. It restores the preset library and removes its own demo.
 
-`PanelQA.jsx` invokes actual handlers for field editing, code load/rejection, local preset save/delete, independent demo creation and palette resizing at 390/600 px widths. It restores library contents and removes its own demo. No completed result has been observed yet.
+Direct visual inspection confirmed the graph and all controls rendered, and choosing Overshoot updated coordinates, portable code, scope warning and the drawn curve. The preview uses a custom-drawn ScriptUI Button with native paint invalidation; it does not call unsupported Panel/Image notification APIs.
 
-- [ ] Observe successful PanelQA.
-- [ ] Install/dock and exercise real selection → Inspect → Apply.
-- [ ] Verify manual Undo for application/demo creation.
-- [ ] Save/reload an isolated AEP and confirm native ease retention.
-- [ ] Render and visually inspect this project's independent demo.
+## Persistence, render and Undo
 
-Optional reports go into ignored `local-verification/` if script writes are already allowed. Do not enable extra permissions just for diagnostics.
+An isolated local project test passed **38 assertions**: created the original Overshoot comparison, saved and reopened its AEP, compared 33 native property samples, verified key counts/interpolation and absence of expressions, then completed a four-second render and checked that its output was nonempty. The saved AEP and render remain local; visual playback of that render is not part of this record.
+
+A separate test passed **35 assertions** after applying a different curve and invoking native Undo: 33 sampled values and endpoint ease properties returned to their prior values. The test project was opened through AE's UI to isolate Undo history. An earlier test that switched projects from inside a script produced an Undo-group mismatch; that sequence is not used as evidence of a successful Undo.
+
+The pre-test project was preserved as a checkpoint and reopened afterward. No user media or project files are published. These results belong to Motion Curve Studio; no results are inherited from Motion Timing Lab. Actual workspace docking by dragging, Undo of demo creation, other AE versions and render playback are not claimed.
+
+Optional reports go into ignored `local-verification/` if script writes are already allowed. No additional permissions are required for runtime use.
 
 ## Limits
 
