@@ -11,7 +11,9 @@
 | AEP persistence and render | PASS: 38 assertions | Isolated save/reopen, sampled native values, completed nonempty render |
 | Manual Undo | PASS: 35 assertions | Apply, native Edit → Undo, sampled restored values/ease |
 | Native curve drawing | PASS | Direct visual inspection of Balanced and Overshoot |
-| Docking by dragging into the workspace | Not directly verified | Embedded Panel constructor tested; actual docking interaction remains untested |
+| Installed panel | PASS | Installed through AE, restarted, opened from Window |
+| Render playback | PASS within observed scope | QuickTime opened 1440 × 900 H.264, played four seconds; departure and settled end visually checked |
+| Docking by dragging into the workspace | Blocked in UI automation | Drag returned `noWindowsAvailable`; no successful dock observed |
 
 ## Node
 
@@ -49,11 +51,15 @@ Direct visual inspection confirmed the graph and all controls rendered, and choo
 
 ## Persistence, render and Undo
 
-An isolated local project test passed **38 assertions**: created the original Overshoot comparison, saved and reopened its AEP, compared 33 native property samples, verified key counts/interpolation and absence of expressions, then completed a four-second render and checked that its output was nonempty. The saved AEP and render remain local; visual playback of that render is not part of this record.
+An isolated local project test passed **38 assertions**: created the original Overshoot comparison, saved and reopened its AEP, compared 33 native property samples, verified key counts/interpolation and absence of expressions, then completed a four-second render and checked that its output was nonempty. The saved AEP and render remain local. A subsequent QuickTime review confirmed a four-second 1440 × 900 H.264 file, visible linear/custom timing differences during playback, and both markers settled at the endpoint. The code label inherited the host’s numeral styling; it is descriptive text, not the portable-code input.
 
 A separate test passed **35 assertions** after applying a different curve and invoking native Undo: 33 sampled values and endpoint ease properties returned to their prior values. The test project was opened through AE's UI to isolate Undo history. An earlier test that switched projects from inside a script produced an Undo-group mismatch; that sequence is not used as evidence of a successful Undo.
 
-The pre-test project was preserved as a checkpoint and reopened afterward. No user media or project files are published. These results belong to Motion Curve Studio; no results are inherited from Motion Timing Lab. Actual workspace docking by dragging, Undo of demo creation, other AE versions and render playback are not claimed.
+The pre-test project was preserved as a checkpoint and reopened afterward. No user media or project files are published. These results belong to Motion Curve Studio; no results are inherited from Motion Timing Lab. Actual workspace docking by dragging, Undo of demo creation and other AE versions are not claimed.
+
+## Installed-panel follow-up
+
+Installed the built JSX using File → Scripts → Install ScriptUI Panel, accepted AE’s restart, and opened MotionCurveStudio.jsx from Window. The actual native panel rendered its curve and coordinate controls. Its initial floating host window was too short and clipped controls below Load code. The documented minimum height must be provided manually; AE did not enforce the ScriptUI minimum on this initial host window. Attempts to drag/resize through UI automation failed with `noWindowsAvailable`, so docking and a full installed-panel workflow remain open acceptance items. The taller palette/modal UI and embedded Panel handler tests above do not establish successful real workspace docking.
 
 Optional reports go into ignored `local-verification/` if script writes are already allowed. No additional permissions are required for runtime use.
 

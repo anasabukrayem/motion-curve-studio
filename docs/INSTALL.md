@@ -2,7 +2,7 @@
 
 Download the raw `dist/MotionCurveStudio.jsx`, not GitHub's HTML page. Choose **File → Scripts → Run Script File…**. The floating palette has an approximately 370 × 780 minimum layout; give it enough vertical space.
 
-For a dockable panel, use **File → Scripts → Install ScriptUI Panel…**, restart AE if prompted, then open **Window → MotionCurveStudio.jsx**. The tool does not install itself or change permissions. The embedded Panel constructor passed native tests; dragging it into a workspace dock has not been directly verified.
+For a dockable panel, use **File → Scripts → Install ScriptUI Panel…**, restart AE if prompted, then open **Window → MotionCurveStudio.jsx**. The tool does not install itself or change permissions. Installation, restart and opening from Window were directly verified in AE 27.0.1x10. Its initial floating host window can be shorter than the ScriptUI minimum and clip lower controls: enlarge it to at least 780 logical pixels tall. Dragging it into a workspace dock remains unverified because UI automation could not access the floating window for dragging.
 
 ## Workflow
 

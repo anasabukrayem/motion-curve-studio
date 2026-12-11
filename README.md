@@ -80,7 +80,7 @@ Five Node tests pass, covering inverse time solving, velocity, endpoints/oversho
 
 Direct tests in **After Effects 27.0.1x10** passed **6,269 HostQA assertions**, **22 PanelQA assertions**, **38 isolated save/reopen/render assertions**, and **35 native Undo assertions**. Balanced and Overshoot curve rendering was visually inspected. Testing found and corrected native graph redraw and interpolation restoration issues before this publication update.
 
-Actual workspace docking by dragging and other AE versions remain unverified. The render completed successfully; its playback has not been visually reviewed. See [VALIDATION.md](VALIDATION.md) for evidence, procedures and limits.
+Actual workspace docking by dragging and other AE versions remain unverified. Installation and opening from Window succeeded. The rendered example was played and visually checked in QuickTime. The installed panel’s initial floating window clipped lower controls; enlarge it to the documented minimum height. Automated docking was blocked by the UI control layer. See [VALIDATION.md](VALIDATION.md) for evidence, procedures and limits.
 
 ## Develop
 
