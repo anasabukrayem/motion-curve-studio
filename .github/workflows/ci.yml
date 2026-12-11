@@ -1,0 +1,20 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  core-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node scripts/build.js
+      - run: node --test tests/*.test.js
+      - run: git diff --exit-code -- dist/MotionCurveStudio.jsx docs/core.js
