@@ -111,3 +111,7 @@ Design and implementation: **Anas Abukrayem**, with AI-assisted implementation a
 API references: community-maintained [AE Property reference](https://ae-scripting.docsforadobe.dev/property/property/) and [KeyframeEase reference](https://ae-scripting.docsforadobe.dev/other/keyframeease/). API guidance and host-test evidence are documented separately.
 
 [MIT](LICENSE). After Effects is a trademark of Adobe.
+
+## Responsive panel
+
+The panel now reflows handle, code and preset rows at narrow widths and provides a vertical scrollbar when the content exceeds the available height. Scroll the right-hand thumb to reach actions and the report; all controls need not be visible simultaneously. Minimum requested size: 240 × 160 logical pixels. Tested in AE 27.0.1x10 at 260 × 180, 320 × 240, 390 × 520 and 600 × 820. This supersedes the earlier 370 × 480 minimum and short-dock clipping limitation. Extremely narrow containers below the minimum remain unsupported.

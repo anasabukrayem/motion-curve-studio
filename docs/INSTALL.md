@@ -36,3 +36,7 @@ AE uses `app.settings` under `Anas.MotionCurveStudio`. Browser presets use origi
 - **Text/numerals differ in demo:** the host's default font/text settings are used.
 
 The runtime needs no file-write/network permission. Diagnostics may write optional local reports only when existing AE settings already permit it; do not weaken settings to obtain a report.
+
+## Responsive panel
+
+The panel now reflows handle, code and preset rows at narrow widths and provides a vertical scrollbar when the content exceeds the available height. Scroll the right-hand thumb to reach actions and the report; all controls need not be visible simultaneously. Minimum requested size: 240 × 160 logical pixels. Tested in AE 27.0.1x10 at 260 × 180, 320 × 240, 390 × 520 and 600 × 820. This supersedes the earlier 370 × 480 minimum and short-dock clipping limitation. Extremely narrow containers below the minimum remain unsupported.
