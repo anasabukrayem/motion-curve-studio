@@ -13,7 +13,7 @@
 | Native curve drawing | PASS | Direct visual inspection of Balanced and Overshoot |
 | Installed panel | PASS | Installed through AE, restarted, opened from Window |
 | Render playback | PASS within observed scope | QuickTime opened 1440 × 900 H.264, played four seconds; departure and settled end visually checked |
-| Docking by dragging into the workspace | Blocked in UI automation | Drag returned `noWindowsAvailable`; no successful dock observed |
+| Workspace docking | Directly observed | MotionCurveStudio and Composition were present in the same main AE window |
 
 ## Node
 
@@ -66,3 +66,9 @@ Optional reports go into ignored `local-verification/` if script writes are alre
 ## Limits
 
 No universal compatibility, all-defects guarantee or new-algorithm claim is made. Orientation/quaternion behavior, third-party types, large production projects, 500-pair performance, host-specific preset storage limits and every possible custom curve remain unproven.
+
+## Compact-layout follow-up
+
+The compact UI replaces the 780-pixel layout with a 370 × 480 minimum and 390 × 520 preferred size, horizontal X/Y fields, a shorter graph and report. All controls were visually observed in both the modal QA and actual installed floating panel. PanelQA passed 22 assertions again, including 390 × 520 and 600 × 820 sizes. The installed copy was updated through AE and restarted.
+
+Subsequently, docking was directly observed: MotionCurveStudio appeared inside the main Untitled Project window above Composition, with its controls also present in that window's accessibility tree. This supersedes the earlier unverified docking status. The dock was initially shorter than the minimum and clipped its lower actions; attempts to enlarge it through automation failed with noWindowsAvailable. Thus docking is confirmed, while usability in arbitrarily short docks is not. Provide the recommended height. No claim is made about which actor completed the final docking transition. Other AE versions remain untested.

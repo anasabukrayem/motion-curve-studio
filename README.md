@@ -80,7 +80,7 @@ Five Node tests pass, covering inverse time solving, velocity, endpoints/oversho
 
 Direct tests in **After Effects 27.0.1x10** passed **6,269 HostQA assertions**, **22 PanelQA assertions**, **38 isolated save/reopen/render assertions**, and **35 native Undo assertions**. Balanced and Overshoot curve rendering was visually inspected. Testing found and corrected native graph redraw and interpolation restoration issues before this publication update.
 
-Actual workspace docking by dragging and other AE versions remain unverified. Installation and opening from Window succeeded. The rendered example was played and visually checked in QuickTime. The installed panel’s initial floating window clipped lower controls; enlarge it to the documented minimum height. Automated docking was blocked by the UI control layer. See [VALIDATION.md](VALIDATION.md) for evidence, procedures and limits.
+The compact layout was visually checked with all controls visible in the installed floating panel. PanelQA passed 22 assertions again, including 390 × 520 sizing. Docking was subsequently observed directly in AE's main workspace (the panel and composition shared the same main window). Provide at least 370 × 480 logical pixels; 390 × 520 is recommended. A shorter dock can still clip controls because AE can ignore ScriptUI minimum dimensions. Other AE versions remain unverified. See [VALIDATION.md](VALIDATION.md).
 
 ## Develop
 

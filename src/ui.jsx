@@ -1,15 +1,15 @@
     function makeUI(context,api){
         var win=((typeof Panel!=='undefined'&&context instanceof Panel)||(typeof Window!=='undefined'&&context instanceof Window))?context:new Window('palette','Motion Curve Studio',undefined,{resizeable:true});
-        win.orientation='column';win.alignChildren=['fill','top'];win.margins=16;win.spacing=10;win.minimumSize=[370,780];
+        win.orientation='column';win.alignChildren=['fill','top'];win.margins=8;win.spacing=6;win.minimumSize=[370,480];win.preferredSize=[390,520];
         var title=win.add('statictext',undefined,'MOTION CURVE STUDIO  /  1.0.0');
         win.add('statictext',undefined,'Native temporal curves. Deliberate motion.');
         var presetRow=win.add('group');presetRow.add('statictext',undefined,'Library');var library=presetRow.add('dropdownlist',undefined,[]);library.preferredSize.width=245;
         var warning='',custom=[];try{if(app.settings.haveSetting('Anas.MotionCurveStudio','library'))custom=MCSCore.decode(app.settings.getSetting('Anas.MotionCurveStudio','library'));}catch(e){warning='Saved library could not be read; built-in presets remain available.';}
-        var chart=win.add('button',undefined,'');chart.helpTip='Curve preview — edit coordinate fields below.';chart.preferredSize=[340,210];chart.minimumSize.height=180;
+        var chart=win.add('button',undefined,'');chart.helpTip='Curve preview — edit coordinate fields below.';chart.preferredSize=[340,100];chart.minimumSize.height=70;
         var c=[0.42,0,0.58,1],fields=[];
         function pen(g,color,width){return g.newPen(g.PenType.SOLID_COLOR,color,width);}
         chart.onDraw=function(){
-            var g=this.graphics,w=this.size.width,h=this.size.height,pad=24;
+            var g=this.graphics,w=this.size.width,h=this.size.height,pad=12;
             function point(x,y){return [pad+x*(w-2*pad),h-pad-(y+0.8)/2.6*(h-2*pad)];}
             function line(a,b,col,width){g.newPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.strokePath(pen(g,col,width));}
             g.newPath();g.rectPath(0,0,w,h);g.fillPath(g.newBrush(g.BrushType.SOLID_COLOR,[0.055,0.067,0.086,1]));
@@ -20,13 +20,13 @@
             for(var k=0;k<2;k++){p=point(c[k*2],c[k*2+1]);g.newPath();g.ellipsePath(p[0]-5,p[1]-5,10,10);g.fillPath(g.newBrush(g.BrushType.SOLID_COLOR,k?[1,0.44,0.29,1]:[0.6,0.7,0.85,1]));}
         };
         var handleRow=win.add('group');handleRow.alignChildren=['fill','top'];
-        for(var k=0;k<2;k++){var block=handleRow.add('panel',undefined,k?'ARRIVAL / P2':'DEPARTURE / P1');block.orientation='column';block.alignChildren=['left','center'];for(var d=0;d<2;d++){var row=block.add('group');row.add('statictext',undefined,d?'Y':'X');var input=row.add('edittext',undefined,String(c[k*2+d]));input.characters=9;fields.push(input);}}
+        for(var k=0;k<2;k++){var block=handleRow.add('panel',undefined,k?'ARRIVAL / P2':'DEPARTURE / P1');block.orientation='row';block.alignChildren=['left','center'];for(var d=0;d<2;d++){var row=block.add('group');row.add('statictext',undefined,d?'Y':'X');var input=row.add('edittext',undefined,String(c[k*2+d]));input.characters=5;fields.push(input);}}
         var codeRow=win.add('group');codeRow.alignChildren=['fill','center'];var codeBox=codeRow.add('edittext',undefined,MCSCore.code(c));codeBox.characters=29;var load=codeRow.add('button',undefined,'Load code');
         var spatial=win.add('statictext',undefined,'');spatial.preferredSize.height=30;
         var actions=win.add('group');actions.alignment=['fill','top'];var inspectButton=actions.add('button',undefined,'Inspect selection');var applyButton=actions.add('button',undefined,'Apply curve');
         var demoButton=win.add('button',undefined,'Create independent demo');
         var saveRow=win.add('group');var nameBox=saveRow.add('edittext',undefined,'My curve');nameBox.characters=17;var saveButton=saveRow.add('button',undefined,'Save preset');var deleteButton=saveRow.add('button',undefined,'Delete');
-        var report=win.add('edittext',undefined,warning||'Select adjacent keyframes in an active composition. Inspect before applying.',{multiline:true,readonly:true,scrolling:true});report.preferredSize.height=110;
+        var report=win.add('edittext',undefined,warning||'Select adjacent keyframes in an active composition. Inspect before applying.',{multiline:true,readonly:true,scrolling:true});report.preferredSize.height=50;report.minimumSize.height=40;
         function refresh(){if(chart.size&&chart.size.width>0&&chart.size.height>0){chart.hide();chart.show();}codeBox.text=MCSCore.code(c);spatial.text=MCSCore.spatialSafe(c)?'Numeric keys + straight spatial paths.':'Overshoot mode: numeric / separated dimensions only.';}
         function read(){var values=[];for(var i=0;i<4;i++)values.push(fields[i].text);c=MCSCore.validate(values);refresh();return c;}
         function set(value){c=MCSCore.validate(value);for(var i=0;i<4;i++)fields[i].text=String(c[i]);refresh();}
